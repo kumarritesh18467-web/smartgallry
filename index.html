@@ -1,0 +1,257 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Smart Image Gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
+}
+
+header{
+text-align:center;
+padding:15px;
+background:#020617;
+font-size:24px;
+}
+
+.container{
+width:95%;
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.upload{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+text-align:center;
+margin-bottom:20px;
+}
+
+button{
+padding:10px 15px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.gallery{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.card{
+background:#1e293b;
+padding:10px;
+border-radius:10px;
+position:relative;
+}
+
+.card img{
+width:100%;
+border-radius:8px;
+cursor:pointer;
+}
+
+.serial{
+margin-bottom:5px;
+}
+
+.delete{
+position:absolute;
+top:8px;
+right:8px;
+background:red;
+padding:5px 8px;
+border-radius:4px;
+}
+
+/* image viewer */
+
+.viewer{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.95);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.viewer img{
+max-width:90%;
+max-height:90%;
+}
+
+/* chat */
+
+.chat{
+position:fixed;
+bottom:0;
+right:0;
+width:300px;
+background:#020617;
+}
+
+.chat-header{
+background:#2563eb;
+padding:10px;
+}
+
+.chat-messages{
+height:200px;
+overflow:auto;
+padding:10px;
+font-size:14px;
+}
+
+.chat-input{
+display:flex;
+}
+
+.chat-input input{
+flex:1;
+padding:8px;
+border:none;
+}
+
+.chat-input button{
+border-radius:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>Smart Image Gallery</header>
+
+<div class="container">
+
+<div class="upload">
+<input type="file" id="file">
+<button onclick="uploadImage()">Upload</button>
+</div>
+
+<div class="gallery" id="gallery"></div>
+
+</div>
+
+<div class="viewer" id="viewer" onclick="closeViewer()">
+<img id="viewerImg">
+</div>
+
+<div class="chat">
+
+<div class="chat-header">Chat</div>
+
+<div class="chat-messages" id="chatBox"></div>
+
+<div class="chat-input">
+<input type="text" id="chatText">
+<button onclick="sendChat()">Send</button>
+</div>
+
+</div>
+
+<script>
+
+let images=[];
+
+function uploadImage(){
+
+let file=document.getElementById("file").files[0];
+
+if(!file){
+alert("Select image");
+return;
+}
+
+let reader=new FileReader();
+
+reader.onload=function(e){
+
+images.push(e.target.result);
+
+showGallery();
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+function showGallery(){
+
+let gallery=document.getElementById("gallery");
+
+gallery.innerHTML="";
+
+images.forEach((img,i)=>{
+
+gallery.innerHTML+=`
+<div class="card">
+<div class="serial">Image ${i+1}</div>
+<button class="delete" onclick="deleteImage(${i})">Delete</button>
+<img src="${img}" onclick="openViewer('${img}')">
+</div>
+`;
+
+});
+
+}
+
+function deleteImage(i){
+
+images.splice(i,1);
+
+showGallery();
+
+}
+
+function openViewer(src){
+
+document.getElementById("viewer").style.display="flex";
+document.getElementById("viewerImg").src=src;
+
+}
+
+function closeViewer(){
+
+document.getElementById("viewer").style.display="none";
+
+}
+
+function sendChat(){
+
+let text=document.getElementById("chatText").value;
+
+if(text=="") return;
+
+let box=document.getElementById("chatBox");
+
+box.innerHTML+="<div>"+text+"</div>";
+
+document.getElementById("chatText").value="";
+
+}
+
+</script>
+
+</body>
+</html>
+```
